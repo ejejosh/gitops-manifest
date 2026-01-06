@@ -1,0 +1,12 @@
+gateway:
+  enabled: true
+  name: istio-ingressgateway
+  service:
+    type: LoadBalancer
+    annotations:
+      service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 4
+    

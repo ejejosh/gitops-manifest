@@ -1,0 +1,16 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: grafana-cert
+  namespace: istio-system
+spec:
+  secretName: grafana-tls
+  commonName: grafana.joshuaeje.platform.my-fake-url.com
+  dnsNames:
+    - grafana.joshuaeje.platform.my-fake-url.com
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer

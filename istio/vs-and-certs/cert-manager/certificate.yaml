@@ -1,0 +1,32 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: grafana-cert
+  namespace: monitoring
+spec:
+  secretName: grafana-tls
+  dnsNames:
+    - grafana.joshuaeje.platform.my-fake-url.com
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: voterapp-cert
+  namespace: default
+spec:
+  secretName: voterapp-tls
+  dnsNames:
+    - app.joshuaeje.platform.my-fake-url.com
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  privateKey:
+    algorithm: ECDSA
+    size: 256

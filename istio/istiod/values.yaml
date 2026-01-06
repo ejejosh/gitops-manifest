@@ -1,0 +1,10 @@
+global:
+  istioNamespace: istio-system
+  proxy:
+    accessLogFile: /dev/stdout
+pilot:
+  autoscaleEnabled: true
+telemetry:
+  enabled: false
+meshConfig:
+  enablePrometheusMerge: true

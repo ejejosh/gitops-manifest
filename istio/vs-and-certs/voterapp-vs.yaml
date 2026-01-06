@@ -1,0 +1,19 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: voterapp-vs
+  namespace: default
+spec:
+  hosts:
+    - app.joshuaeje.platform.my-fake-url.com
+  gateways:
+    - istio-system/istio-ingressgateway
+  http:
+    - match:
+        - uri:
+            prefix: /
+      route:
+        - destination:
+            host: voting-app.default.svc.cluster.local
+            port:
+              number: 80
