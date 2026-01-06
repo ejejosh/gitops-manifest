@@ -1,0 +1,25 @@
+frontend:
+  replicaCount: 2
+  image: dockersamples/examplevotingapp_vote
+  service:
+    port: 80
+
+backend:
+  replicaCount: 2
+  image: dockersamples/examplevotingapp_worker
+  service:
+    port: 80
+  db:
+    host: voting-postgres.default.svc.cluster.local
+    userSecretKey: username
+    passwordSecretKey: password
+    dbName: voting
+
+postgres:
+  replicaCount: 1
+  storage: 5Gi
+  secretName: voting-postgres-secret
+
+virtualservice:
+  host: app.joshuaeje.platform.my-fake-url.com
+  gateway: istio-system/istio-ingressgateway
