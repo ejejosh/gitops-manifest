@@ -1,0 +1,16 @@
+loki:
+  persistence:
+    enabled: false
+  config:
+    table_manager:
+      retention_deletes_enabled: false
+      retention_period: 7d
+
+promtail:
+  enabled: true
+  service:
+    type: ClusterIP
+
+grafana:
+  enabled: false
+
